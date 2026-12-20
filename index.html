@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pawsa Activa · Haz pausas activas con Molly</title>
+<meta name="description" content="Pawsa Activa: una app para Android que te recuerda hacer pausas activas mientras trabajas, con Molly la gatita.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0910">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<style>
+  @font-face { font-family: "Dancing Script"; src: url("fonts/dancing_script.ttf") format("truetype"); font-display: swap; }
+  :root {
+    --night: #0B0910; --panel: #17121F; --panel2: #221A2E; --line: #3A2D4D;
+    --purple: #B388FF; --violet: #7C4DFF; --pink: #FF7EDB; --cyan: #7DF9FF; --mint: #9CFFD9;
+    --text: #F2ECFF; --soft: #B7A9CC;
+    --holo: linear-gradient(110deg, var(--purple), var(--pink), var(--cyan), var(--mint), var(--purple));
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--night); }
+  body {
+    min-height: 100vh; color: var(--text); background: var(--night);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5;
+    overflow-x: hidden;
+  }
+  /* cielo con estrellitas, como la pantalla de carga */
+  .sky { position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(60vmax 40vmax at 20% -10%, rgba(124,77,255,.22), transparent 70%),
+      radial-gradient(50vmax 35vmax at 100% 30%, rgba(255,126,219,.12), transparent 70%),
+      radial-gradient(50vmax 40vmax at 0% 100%, rgba(125,249,255,.08), transparent 70%); }
+  .star { position: absolute; color: #f6c6ff; opacity: .0; animation: twinkle 4s ease-in-out infinite; font-size: 12px; }
+  @keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.6); } 50% { opacity: .85; transform: scale(1); } }
+
+  main { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 28px 20px 40px; }
+
+  .brand { display: flex; align-items: center; gap: 10px; justify-content: center; margin-bottom: 18px; }
+  .brand img { width: 40px; height: 40px; }
+  .brand span { font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; color: var(--soft); }
+
+  .hero { text-align: center; }
+  .lettering { width: 100%; max-width: 460px; display: block; margin: 0 auto; }
+  .molly-wrap { position: relative; width: 210px; height: 210px; margin: 6px auto 0; }
+  .blob { position: absolute; inset: 14px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, rgba(179,136,255,.35), rgba(124,77,255,.10) 60%, transparent 72%);
+    filter: blur(2px); }
+  .molly { position: relative; width: 100%; height: 100%; object-fit: contain; animation: breathe 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+  @keyframes breathe { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.015); } }
+
+  .lead { color: var(--soft); margin: 10px auto 0; max-width: 420px; }
+  .cursiva { font-family: "Dancing Script", cursive; font-size: 26px; color: var(--purple); margin-top: 14px; }
+
+  .download {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    margin: 22px auto 6px; padding: 16px 30px; min-width: 260px;
+    border-radius: 999px; border: 0; cursor: pointer; text-decoration: none;
+    font-size: 19px; font-weight: 800; color: #1a1025;
+    background: var(--holo); background-size: 300% 100%; animation: holo 6s linear infinite;
+    box-shadow: 0 0 0 2px rgba(255,255,255,.08), 0 10px 30px rgba(179,136,255,.35);
+    transition: transform .15s ease;
+  }
+  .download:active { transform: scale(.97); }
+  @keyframes holo { to { background-position: 300% 0; } }
+  .small { font-size: 12.5px; color: var(--soft); }
+
+  .card { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line);
+    border-radius: 22px; padding: 18px; margin-top: 18px; }
+  h2 { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--purple); margin-bottom: 10px; }
+
+  .steps { list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; display: flex; gap: 12px; padding: 8px 0; }
+  .steps li::before { content: counter(s); flex: 0 0 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #1a1025; background: var(--holo); background-size: 200% 100%; }
+
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .feat { background: rgba(11,9,16,.45); border: 1px solid var(--line); border-radius: 18px; padding: 12px; text-align: center; }
+  .feat img { width: 92px; height: 92px; object-fit: contain; }
+  .feat b { display: block; margin-top: 4px; }
+  .feat p { font-size: 13px; color: var(--soft); }
+
+  .charms { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .charms img { width: 46px; height: 46px; object-fit: contain; animation: swing 3s ease-in-out infinite; transform-origin: 50% 0; }
+  .charms img:nth-child(2n) { animation-delay: -1.5s; }
+  @keyframes swing { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+  .safe { display: flex; gap: 12px; align-items: flex-start; }
+  .safe .ico { font-size: 22px; }
+  footer { text-align: center; color: var(--soft); font-size: 12.5px; margin-top: 26px; }
+  footer .sleep { width: 90px; display: block; margin: 0 auto 4px; opacity: .9; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+<main>
+  <div class="brand"><img src="img/icono.png" alt=""><span>Pawsa Activa</span></div>
+
+  <section class="hero">
+    <img class="lettering" src="img/titulo_carga.webp" alt="Haz pausas activas con Molly">
+    <div class="molly-wrap"><div class="blob"></div><img class="molly" src="img/molly_saludando.webp" alt="Molly saludando"></div>
+    <p class="lead">Una app para tu Android que te recuerda moverte mientras trabajas. Molly te avisa, te guía en cada ejercicio y celebra contigo cada pausa.</p>
+    <p class="cursiva">hecha con cariño, para ti</p>
+    <a class="download" id="descargar" href="https://github.com/Titorpg/pawsa-activa-descargas/releases/latest/download/PawsaActiva.apk" download>🐾 Descarga aquí</a>
+    <p class="small">Para Android 8 o más nuevo · gratis · unos 10 MB</p>
+  </section>
+
+  <section class="card">
+    <h2>Cómo instalarla</h2>
+    <ol class="steps">
+      <li><span>Toca <b>Descarga aquí</b> y espera a que baje el archivo <b>PawsaActiva.apk</b>.</span></li>
+      <li><span>Ábrelo desde la notificación de descarga o desde la carpeta <b>Descargas</b>.</span></li>
+      <li><span>Como no viene de la Play Store, el teléfono puede pedirte <b>permitir instalar apps de esta fuente</b>. Acepta y toca <b>Instalar</b>.</span></li>
+      <li><span>Ábrela, inicia tu jornada y deja que Molly se encargue de recordarte las pausas. 🐱</span></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Lo que trae</h2>
+    <div class="features">
+      <div class="feat"><img src="img/molly_estirandose.webp" alt=""><b>Avisos de Molly</b><p>Te recuerda una pausa corta cada rato y una larga cada 2 horas.</p></div>
+      <div class="feat"><img src="img/molly_inicio_2.webp" alt=""><b>Ejercicios guiados</b><p>Cuello, hombros, espalda, muñecas, ojos y piernas, con animación.</p></div>
+      <div class="feat"><img src="img/molly_flores.webp" alt=""><b>Puntos y racha</b><p>Cada pausa completa suma. Cada 10 seguidas, un premio extra.</p></div>
+      <div class="feat"><img src="img/molly_final_5.webp" alt=""><b>Regalos</b><p>Con tus puntos se abren cajas sorpresa.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:14px">
+      <b>Peluchitos para tu bolso</b>
+      <p class="small">Cada logro cuelga un peluche nuevo. ¡Hay 50 por coleccionar!</p>
+      <div class="charms">
+        <img src="img/peluche_03.webp" alt=""><img src="img/peluche_11.webp" alt=""><img src="img/peluche_19.webp" alt="">
+        <img src="img/peluche_27.webp" alt=""><img src="img/peluche_35.webp" alt=""><img src="img/peluche_44.webp" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="card safe">
+    <div class="ico">🔒</div>
+    <div>
+      <b>Tranquila, es segura</b>
+      <p class="small">No pide cuentas, contraseñas ni datos personales. Todo tu progreso se guarda solo en tu teléfono. Cuando haya una versión nueva, la misma app te avisa.</p>
+    </div>
+  </section>
+
+  <footer>
+    <img class="sleep" src="img/molly_durmiendo.webp" alt="">
+    Pawsa Activa 🐾<br>
+    <span style="opacity:.7">Letra Dancing Script (licencia OFL).</span>
+  </footer>
+</main>
+<script>
+  // estrellitas que titilan, como en la pantalla de carga
+  const sky = document.getElementById("sky");
+  for (let i = 0; i < 26; i++) {
+    const s = document.createElement("span");
+    s.className = "star"; s.textContent = i % 3 ? "✦" : "·";
+    s.style.left = Math.random() * 100 + "%"; s.style.top = Math.random() * 100 + "%";
+    s.style.fontSize = (8 + Math.random() * 10) + "px";
+    s.style.animationDelay = (-Math.random() * 4) + "s";
+    s.style.animationDuration = (3 + Math.random() * 3) + "s";
+    sky.appendChild(s);
+  }
+</script>
+</body>
+</html>
