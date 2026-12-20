@@ -113,7 +113,6 @@
 <img class="float" src="img/peluche_31.webp" alt="" style="right:4%;top:74%;animation-delay:-2s">
 <img class="float" src="img/peluche_39.webp" alt="" style="left:10%;top:88%;animation-delay:-6s">
 <img class="float" src="img/peluche_48.webp" alt="" style="right:18%;top:6%;animation-delay:-4s">
-<audio id="musica" src="musica/queen-of-the-couch.mp3" loop preload="auto"></audio>
 <button class="music" id="musicaBtn" type="button" aria-label="Activar música">🔇</button>
 <main>
   <div class="brand"><img src="img/icono.png" alt=""><span>Pawsa Activa</span></div>
@@ -161,7 +160,7 @@
   <footer>
     <img class="sleep" src="img/molly_durmiendo.webp" alt="">
     Pawsa Activa 🐾<br>
-    <span style="opacity:.7">Letra Dancing Script (licencia OFL).<br>Música: "Queen of the Couch" de kaazoom, en Pixabay.</span>
+    <span style="opacity:.7">Letra Dancing Script (licencia OFL).<br>Música: "Cute Cat Meow Song" de juncala, en Pixabay.</span>
   </footer>
 </main>
 <script>
@@ -177,29 +176,48 @@
     sky.appendChild(s);
   }
 
-  // música de fondo bajita, en bucle; empieza con el primer toque (el navegador no deja antes)
-  const musica = document.getElementById("musica");
+  // música de fondo bajita, repitiéndose sin cortes; empieza con el primer toque (el navegador no deja antes)
   const musicaBtn = document.getElementById("musicaBtn");
-  musica.volume = 0.18;
-  let silenciada = false;
+  const VOLUMEN = 0.15;
+  let ctx = null, ganancia = null, sonando = false, silenciada = false, cargando = null;
   function pintar() {
-    const suena = !musica.paused && !silenciada;
-    musicaBtn.textContent = suena ? "🔊" : "🔇";
-    musicaBtn.setAttribute("aria-label", suena ? "Silenciar música" : "Activar música");
+    musicaBtn.textContent = sonando ? "🔊" : "🔇";
+    musicaBtn.setAttribute("aria-label", sonando ? "Silenciar música" : "Activar música");
+  }
+  function preparar() {
+    if (cargando) return cargando;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    ctx = new AC();
+    ganancia = ctx.createGain(); ganancia.gain.value = VOLUMEN; ganancia.connect(ctx.destination);
+    cargando = fetch("musica/cute-cat-meow-song.wav").then(r => r.arrayBuffer())
+      .then(datos => new Promise((ok, mal) => ctx.decodeAudioData(datos, ok, mal)))
+      .then(buffer => {
+        const fuente = ctx.createBufferSource(); fuente.buffer = buffer; fuente.loop = true;
+        fuente.connect(ganancia); fuente.start();
+      });
+    return cargando;
+  }
+  function activar() {
+    silenciada = false;
+    const p = preparar();
+    if (ctx.state === "suspended") ctx.resume();
+    p.then(() => ctx.resume()).then(() => { if (!silenciada) { sonando = true; pintar(); } }).catch(() => {});
+  }
+  function silenciar() {
+    silenciada = true; sonando = false; pintar();
+    if (ctx) ctx.suspend();
   }
   function arrancar(e) {
-    if (silenciada || (e && e.target && e.target.closest && e.target.closest("#musicaBtn"))) return;
-    musica.play().then(pintar).catch(() => {});
+    if (silenciada || sonando || (e && e.target && e.target.closest && e.target.closest("#musicaBtn"))) return;
+    activar();
   }
   ["pointerdown", "touchstart", "keydown", "scroll"].forEach(ev =>
     window.addEventListener(ev, arrancar, { once: true, passive: true }));
-  musicaBtn.addEventListener("click", e => {
-    e.stopPropagation();
-    if (musica.paused || silenciada) { silenciada = false; musica.muted = false; musica.play().then(pintar).catch(() => {}); }
-    else { silenciada = true; musica.pause(); pintar(); }
+  musicaBtn.addEventListener("click", e => { e.stopPropagation(); sonando ? silenciar() : activar(); });
+  document.addEventListener("visibilitychange", () => {
+    if (!ctx) return;
+    if (document.hidden) ctx.suspend(); else if (sonando) ctx.resume();
   });
-  musica.addEventListener("play", pintar);
-  musica.addEventListener("pause", pintar);
 </script>
 </body>
 </html>
