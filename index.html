@@ -99,6 +99,10 @@
   footer { text-align: center; color: var(--soft); font-size: 12.5px; margin-top: 26px; }
   footer .sleep { width: 90px; display: block; margin: 0 auto 4px; opacity: .9; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  .music { position: fixed; right: 16px; bottom: 16px; z-index: 5; width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid var(--line); background: rgba(23,18,31,.85); color: var(--text); font-size: 20px; cursor: pointer;
+    display: grid; place-items: center; box-shadow: 0 6px 20px rgba(179,136,255,.25); backdrop-filter: blur(6px); }
+  .music:active { transform: scale(.94); }
 </style>
 </head>
 <body>
@@ -109,6 +113,8 @@
 <img class="float" src="img/peluche_31.webp" alt="" style="right:4%;top:74%;animation-delay:-2s">
 <img class="float" src="img/peluche_39.webp" alt="" style="left:10%;top:88%;animation-delay:-6s">
 <img class="float" src="img/peluche_48.webp" alt="" style="right:18%;top:6%;animation-delay:-4s">
+<audio id="musica" src="musica/queen-of-the-couch.mp3" loop preload="auto"></audio>
+<button class="music" id="musicaBtn" type="button" aria-label="Activar música">🔇</button>
 <main>
   <div class="brand"><img src="img/icono.png" alt=""><span>Pawsa Activa</span></div>
 
@@ -155,7 +161,7 @@
   <footer>
     <img class="sleep" src="img/molly_durmiendo.webp" alt="">
     Pawsa Activa 🐾<br>
-    <span style="opacity:.7">Letra Dancing Script (licencia OFL).</span>
+    <span style="opacity:.7">Letra Dancing Script (licencia OFL).<br>Música: "Queen of the Couch" de kaazoom, en Pixabay.</span>
   </footer>
 </main>
 <script>
@@ -170,6 +176,30 @@
     s.style.animationDuration = (3 + Math.random() * 3) + "s";
     sky.appendChild(s);
   }
+
+  // música de fondo bajita, en bucle; empieza con el primer toque (el navegador no deja antes)
+  const musica = document.getElementById("musica");
+  const musicaBtn = document.getElementById("musicaBtn");
+  musica.volume = 0.18;
+  let silenciada = false;
+  function pintar() {
+    const suena = !musica.paused && !silenciada;
+    musicaBtn.textContent = suena ? "🔊" : "🔇";
+    musicaBtn.setAttribute("aria-label", suena ? "Silenciar música" : "Activar música");
+  }
+  function arrancar(e) {
+    if (silenciada || (e && e.target && e.target.closest && e.target.closest("#musicaBtn"))) return;
+    musica.play().then(pintar).catch(() => {});
+  }
+  ["pointerdown", "touchstart", "keydown", "scroll"].forEach(ev =>
+    window.addEventListener(ev, arrancar, { once: true, passive: true }));
+  musicaBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    if (musica.paused || silenciada) { silenciada = false; musica.muted = false; musica.play().then(pintar).catch(() => {}); }
+    else { silenciada = true; musica.pause(); pintar(); }
+  });
+  musica.addEventListener("play", pintar);
+  musica.addEventListener("pause", pintar);
 </script>
 </body>
 </html>
