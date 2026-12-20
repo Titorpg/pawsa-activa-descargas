@@ -83,8 +83,9 @@
   .charms img:nth-child(2n) { animation-delay: -1.5s; }
   @keyframes swing { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
 
-  .gallery { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 10px; -webkit-overflow-scrolling: touch; }
-  .gallery img { flex: 0 0 132px; height: 132px; object-fit: contain; scroll-snap-align: center;
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 4px 0 10px; }
+  @media (max-width: 420px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  .gallery img { width: 100%; aspect-ratio: 1; object-fit: contain;
     background: radial-gradient(circle at 50% 55%, rgba(179,136,255,.20), transparent 68%); border-radius: 18px;
     animation: breathe 3.6s ease-in-out infinite; }
   .gallery img:nth-child(2n) { animation-delay: -1.8s; }
@@ -106,7 +107,7 @@
 <img class="float" src="img/peluche_15.webp" alt="" style="right:5%;top:28%;animation-delay:-3s">
 <img class="float" src="img/peluche_23.webp" alt="" style="left:6%;top:62%;animation-delay:-5s">
 <img class="float" src="img/peluche_31.webp" alt="" style="right:4%;top:74%;animation-delay:-2s">
-<img class="float" src="img/peluche_39.webp" alt="" style="left:44%;top:94%;animation-delay:-6s">
+<img class="float" src="img/peluche_39.webp" alt="" style="left:10%;top:88%;animation-delay:-6s">
 <img class="float" src="img/peluche_48.webp" alt="" style="right:18%;top:6%;animation-delay:-4s">
 <main>
   <div class="brand"><img src="img/icono.png" alt=""><span>Pawsa Activa</span></div>
@@ -120,16 +121,6 @@
     <p class="small">Para Android 8 o más nuevo · gratis · unos 10 MB</p>
   </section>
 
-  <section class="card">
-    <h2>Cómo instalarla</h2>
-    <ol class="steps">
-      <li><span>Toca <b>Descarga aquí</b> y espera a que baje el archivo <b>PawsaActiva.apk</b>.</span></li>
-      <li><span>Ábrelo desde la notificación de descarga o desde la carpeta <b>Descargas</b>.</span></li>
-      <li><span>Como no viene de la Play Store, el teléfono puede pedirte <b>permitir instalar apps de esta fuente</b>. Acepta y toca <b>Instalar</b>.</span></li>
-      <li><span>Ábrela, inicia tu jornada y deja que Molly se encargue de recordarte las pausas. 🐱</span></li>
-    </ol>
-  </section>
-
   <section class="card teaser">
     <h2>Conoce a Molly</h2>
     <div class="gallery">
@@ -141,6 +132,16 @@
     <p>Ella te acompaña mientras trabajas, se estira contigo y te recuerda cuidarte.</p>
     <p style="margin-top:8px"><b>Y tiene varias sorpresas guardadas…</b> descárgala para descubrirlas. ✨</p>
     <a class="download" href="https://github.com/Titorpg/pawsa-activa-descargas/releases/latest/download/PawsaActiva.apk" download style="margin-top:14px">🐾 Descarga aquí</a>
+  </section>
+
+  <section class="card">
+    <h2>Cómo instalarla</h2>
+    <ol class="steps">
+      <li><span>Toca <b>Descarga aquí</b> y espera a que baje el archivo <b>PawsaActiva.apk</b>.</span></li>
+      <li><span>Ábrelo desde la notificación de descarga o desde la carpeta <b>Descargas</b>.</span></li>
+      <li><span>Como no viene de la Play Store, el teléfono puede pedirte <b>permitir instalar apps de esta fuente</b>. Acepta y toca <b>Instalar</b>.</span></li>
+      <li><span>Ábrela, inicia tu jornada y deja que Molly se encargue de recordarte las pausas. 🐱</span></li>
+    </ol>
   </section>
 
   <section class="card safe">
