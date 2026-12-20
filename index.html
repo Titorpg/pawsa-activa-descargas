@@ -83,6 +83,16 @@
   .charms img:nth-child(2n) { animation-delay: -1.5s; }
   @keyframes swing { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
 
+  .gallery { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 10px; -webkit-overflow-scrolling: touch; }
+  .gallery img { flex: 0 0 132px; height: 132px; object-fit: contain; scroll-snap-align: center;
+    background: radial-gradient(circle at 50% 55%, rgba(179,136,255,.20), transparent 68%); border-radius: 18px;
+    animation: breathe 3.6s ease-in-out infinite; }
+  .gallery img:nth-child(2n) { animation-delay: -1.8s; }
+  .teaser { text-align: center; }
+  .teaser p { color: var(--soft); }
+  .float { position: fixed; width: 42px; height: 42px; object-fit: contain; opacity: .55; z-index: 0; pointer-events: none;
+    animation: drift 9s ease-in-out infinite; }
+  @keyframes drift { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-14px) rotate(8deg); } }
   .safe { display: flex; gap: 12px; align-items: flex-start; }
   .safe .ico { font-size: 22px; }
   footer { text-align: center; color: var(--soft); font-size: 12.5px; margin-top: 26px; }
@@ -92,13 +102,19 @@
 </head>
 <body>
 <div class="sky" id="sky"></div>
+<img class="float" src="img/peluche_07.webp" alt="" style="left:4%;top:16%">
+<img class="float" src="img/peluche_15.webp" alt="" style="right:5%;top:28%;animation-delay:-3s">
+<img class="float" src="img/peluche_23.webp" alt="" style="left:6%;top:62%;animation-delay:-5s">
+<img class="float" src="img/peluche_31.webp" alt="" style="right:4%;top:74%;animation-delay:-2s">
+<img class="float" src="img/peluche_39.webp" alt="" style="left:44%;top:94%;animation-delay:-6s">
+<img class="float" src="img/peluche_48.webp" alt="" style="right:18%;top:6%;animation-delay:-4s">
 <main>
   <div class="brand"><img src="img/icono.png" alt=""><span>Pawsa Activa</span></div>
 
   <section class="hero">
     <img class="lettering" src="img/titulo_carga.webp" alt="Haz pausas activas con Molly">
     <div class="molly-wrap"><div class="blob"></div><img class="molly" src="img/molly_saludando.webp" alt="Molly saludando"></div>
-    <p class="lead">Una app para tu Android que te recuerda moverte mientras trabajas. Molly te avisa, te guía en cada ejercicio y celebra contigo cada pausa.</p>
+    <p class="lead">Una app para tu Android que te recuerda hacer pausas activas mientras trabajas, de la mano de Molly. 🐱</p>
     <p class="cursiva">hecha con cariño, para ti</p>
     <a class="download" id="descargar" href="https://github.com/Titorpg/pawsa-activa-descargas/releases/latest/download/PawsaActiva.apk" download>🐾 Descarga aquí</a>
     <p class="small">Para Android 8 o más nuevo · gratis · unos 10 MB</p>
@@ -114,29 +130,24 @@
     </ol>
   </section>
 
-  <section class="card">
-    <h2>Lo que trae</h2>
-    <div class="features">
-      <div class="feat"><img src="img/molly_estirandose.webp" alt=""><b>Avisos de Molly</b><p>Te recuerda una pausa corta cada rato y una larga cada 2 horas.</p></div>
-      <div class="feat"><img src="img/molly_inicio_2.webp" alt=""><b>Ejercicios guiados</b><p>Cuello, hombros, espalda, muñecas, ojos y piernas, con animación.</p></div>
-      <div class="feat"><img src="img/molly_flores.webp" alt=""><b>Puntos y racha</b><p>Cada pausa completa suma. Cada 10 seguidas, un premio extra.</p></div>
-      <div class="feat"><img src="img/molly_final_5.webp" alt=""><b>Regalos</b><p>Con tus puntos se abren cajas sorpresa.</p></div>
+  <section class="card teaser">
+    <h2>Conoce a Molly</h2>
+    <div class="gallery">
+      <img src="img/molly_estirandose.webp" alt="Molly estirándose"><img src="img/molly_inicio_1.webp" alt="Molly estirándose">
+      <img src="img/molly_flores.webp" alt="Molly entre flores"><img src="img/molly_inicio_2.webp" alt="Molly con los brazos arriba">
+      <img src="img/molly_final_1.webp" alt="Molly feliz"><img src="img/molly_inicio_4.webp" alt="Molly estirándose">
+      <img src="img/molly_final_3.webp" alt="Molly panza arriba"><img src="img/molly_final_5.webp" alt="Molly abrazando un corazón">
     </div>
-    <div style="text-align:center;margin-top:14px">
-      <b>Peluchitos para tu bolso</b>
-      <p class="small">Cada logro cuelga un peluche nuevo. ¡Hay 50 por coleccionar!</p>
-      <div class="charms">
-        <img src="img/peluche_03.webp" alt=""><img src="img/peluche_11.webp" alt=""><img src="img/peluche_19.webp" alt="">
-        <img src="img/peluche_27.webp" alt=""><img src="img/peluche_35.webp" alt=""><img src="img/peluche_44.webp" alt="">
-      </div>
-    </div>
+    <p>Ella te acompaña mientras trabajas, se estira contigo y te recuerda cuidarte.</p>
+    <p style="margin-top:8px"><b>Y tiene varias sorpresas guardadas…</b> descárgala para descubrirlas. ✨</p>
+    <a class="download" href="https://github.com/Titorpg/pawsa-activa-descargas/releases/latest/download/PawsaActiva.apk" download style="margin-top:14px">🐾 Descarga aquí</a>
   </section>
 
   <section class="card safe">
     <div class="ico">🔒</div>
     <div>
       <b>Tranquila, es segura</b>
-      <p class="small">No pide cuentas, contraseñas ni datos personales. Todo tu progreso se guarda solo en tu teléfono. Cuando haya una versión nueva, la misma app te avisa.</p>
+      <p class="small">No pide cuentas, contraseñas ni datos personales. Todo se guarda solo en tu teléfono.</p>
     </div>
   </section>
 
